@@ -1,0 +1,15 @@
+/* CSS riêng của Shop Online (Bootstrap được import trong src/main.jsx) */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.product-card img {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}

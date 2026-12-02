@@ -1,0 +1,25 @@
+# Thư viện và bản build
+node_modules
+dist
+dist-ssr
+.vite
+
+# Biến môi trường (trừ file mẫu)
+.env
+.env.*
+!.env.example
+*.local
+
+# Khoá, chứng chỉ
+*.pem
+*.key
+
+# Log
+*.log
+npm-debug.log*
+
+# IDE / hệ điều hành
+.idea
+.vscode
+.DS_Store
+Thumbs.db
