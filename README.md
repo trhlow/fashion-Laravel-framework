@@ -43,21 +43,3 @@ shop-online/
    npm run dev
    ```
    → Mở http://localhost:5173. Trang chủ hiện "Đã kết nối backend Laravel" là thành công.
-
-## Cấu hình
-`backend/.env`:
-```
-APP_URL=http://localhost:8000
-FRONTEND_URL=http://localhost:5173
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=shop_online
-DB_USERNAME=root
-DB_PASSWORD=
-```
-`frontend/.env`:
-```
-VITE_API_URL=http://localhost:8000/api
-```
-Nếu đổi cổng của backend hoặc frontend, sửa lại cả hai file cho khớp.
