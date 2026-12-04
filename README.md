@@ -2,6 +2,8 @@
 
 ### Đề tài: `Xây dựng ứng dụng web bán hàng thời trang trực tuyến sử dụng Laravel framework`
 
+Hợp đồng API giữa frontend và backend: [docs/API.md](docs/API.md)
+
 ## Cấu trúc dự án
 ```
 shop-online/
