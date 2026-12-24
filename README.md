@@ -21,7 +21,7 @@ Trong `C:\xampp\php\php.ini`, bỏ dấu `;` ở đầu hai dòng `extension=zip
 
 ## Cài đặt lần đầu
 
-1. Bật **MySQL** trong XAMPP Control Panel, vào phpMyAdmin tạo database `fashion_shop` (collation `utf8mb4_unicode_ci`).
+1. Bật **MySQL** trong XAMPP Control Panel, vào phpMyAdmin tạo database `VORA_DB` (collation `utf8mb4_unicode_ci`).
 2. Chạy:
 
 ```bash
