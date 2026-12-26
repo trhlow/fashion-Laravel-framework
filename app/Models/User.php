@@ -18,6 +18,12 @@ class User extends Authenticatable
 
     public const ROLE_ADMIN = 'admin';
 
+    // Khớp giá trị mặc định của database, để user vừa tạo chưa đọc lại vẫn có role và is_active.
+    protected $attributes = [
+        'role' => self::ROLE_CUSTOMER,
+        'is_active' => true,
+    ];
+
     /**
      * The attributes that are mass assignable.
      * role và is_active không nằm ở đây để form không tự nâng quyền hay mở khóa được.
