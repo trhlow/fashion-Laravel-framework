@@ -1,4 +1,4 @@
-# Fashion Shop
+# VORA
 
 Đồ án môn Phát triển ứng dụng web với mã nguồn mở (ĐH Trà Vinh, GVHD ThS. Phạm Thị Trúc Mai).
 
@@ -31,6 +31,7 @@ composer install
 copy .env.example .env
 php artisan key:generate
 php artisan migrate
+php artisan db:seed
 npm install
 npm run build
 php artisan serve
