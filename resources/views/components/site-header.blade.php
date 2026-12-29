@@ -9,6 +9,7 @@
             </summary>
             <nav aria-label="Menu điện thoại" class="absolute inset-x-0 top-full z-10 flex flex-col border-y border-line bg-white px-6 py-2 font-bold">
                 <a href="{{ url('/') }}" class="py-3">Trang chủ</a>
+                <a href="{{ route('cart.index') }}" class="py-3">Giỏ hàng</a>
                 @foreach ($pending as $item)
                     <span class="py-3 text-muted" title="Sắp ra mắt">{{ $item }}</span>
                 @endforeach
@@ -37,6 +38,7 @@
                     </summary>
                     <div class="absolute right-0 top-full z-20 mt-2 w-48 rounded-md border border-line bg-white py-2 shadow-lg">
                         <p class="truncate border-b border-line px-4 pb-2 font-normal text-muted">{{ auth()->user()->name }}</p>
+                        <a href="{{ route('orders.index') }}" class="block px-4 py-3 hover:bg-surface">Đơn hàng của tôi</a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="w-full cursor-pointer px-4 py-3 text-left hover:bg-surface">Đăng xuất</button>
@@ -49,7 +51,7 @@
                 </a>
             @endauth
 
-            <button type="button" disabled title="Sắp ra mắt" class="hidden h-11 rounded-md bg-ink px-5 text-white sm:block">Giỏ hàng</button>
+            <a href="{{ route('cart.index') }}" class="hidden h-11 items-center rounded-md bg-ink px-5 text-white sm:flex">Giỏ hàng</a>
         </div>
     </div>
 </header>

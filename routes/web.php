@@ -1,7 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home');
@@ -16,8 +20,29 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/dang-xuat', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
+// Giỏ hàng, thanh toán, đơn hàng – Bảo
+Route::get('/gio-hang', [CartController::class, 'index'])->name('cart.index');
+Route::post('/gio-hang', [CartController::class, 'store'])->name('cart.add');
+Route::patch('/gio-hang/{variant}', [CartController::class, 'update'])->whereNumber('variant')->name('cart.update');
+Route::delete('/gio-hang/{variant}', [CartController::class, 'destroy'])->whereNumber('variant')->name('cart.remove');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/thanh-toan', [CheckoutController::class, 'index'])->name('checkout.index');
+    Route::post('/thanh-toan', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/thanh-toan/thanh-cong/{code}', [CheckoutController::class, 'success'])->name('checkout.success');
+
+    Route::get('/don-hang', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/don-hang/{code}', [OrderController::class, 'show'])->name('orders.show');
+    Route::patch('/don-hang/{code}/huy', [OrderController::class, 'cancel'])->name('orders.cancel');
+});
+
 // Quản trị – mọi route admin đặt trong nhóm này
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     // shortcut: view tạm, dữ liệu Dashboard làm ở bước 6.3
     Route::view('/', 'admin.dashboard')->name('dashboard');
+
+    // Đơn hàng – Bảo
+    Route::get('/don-hang', [AdminOrderController::class, 'index'])->name('orders.index');
+    Route::get('/don-hang/{order:code}', [AdminOrderController::class, 'show'])->name('orders.show');
+    Route::patch('/don-hang/{order:code}/trang-thai', [AdminOrderController::class, 'update'])->name('orders.update');
 });
