@@ -10,6 +10,7 @@
     <h1>Trang quản trị</h1>
     <p>Xin chào {{ auth()->user()->name }}.</p>
     <p><a href="{{ route('admin.orders.index') }}">Quản lý đơn hàng</a></p>
+    <p><a href="{{ route('admin.users.index') }}">Quản lý người dùng</a></p>
 
     <form method="POST" action="{{ route('logout') }}">
         @csrf

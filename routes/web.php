@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -57,4 +58,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/don-hang', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::get('/don-hang/{order:code}', [AdminOrderController::class, 'show'])->name('orders.show');
     Route::patch('/don-hang/{order:code}/trang-thai', [AdminOrderController::class, 'update'])->name('orders.update');
+
+    // Người dùng – Long
+    Route::get('/nguoi-dung', [AdminUserController::class, 'index'])->name('users.index');
+    Route::patch('/nguoi-dung/{user}', [AdminUserController::class, 'update'])->name('users.update');
 });
