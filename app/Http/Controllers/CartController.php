@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddToCartRequest;
 use App\Http\Requests\UpdateCartRequest;
+use App\Models\Product;
 use App\Services\Cart;
 
 class CartController extends Controller
@@ -14,17 +15,35 @@ class CartController extends Controller
     {
         $removed = $this->cart->removeUnavailable();
         $items = $this->cart->items();
+        $available = fn ($query) => $query->where('is_active', true)->where('stock', '>', 0);
+        $suggestions = Product::active()
+            ->whereDoesntHave('variants', fn ($query) => $query->whereIn('id', $items->pluck('variant_id')))
+            ->withWhereHas('variants', $available)
+            ->orderByDesc('is_featured')->orderBy('id')->limit(4)->get();
 
         return view('cart.index', [
             'items' => $items,
             'subtotal' => $items->sum('line_total'),
             'removed' => $removed,
+            'suggestions' => $suggestions,
         ]);
+    }
+
+    public function preview()
+    {
+        return view('cart.preview', ['items' => $this->cart->items()]);
     }
 
     public function store(AddToCartRequest $request)
     {
         $this->cart->add($request->integer('variant_id'), $request->integer('quantity'));
+
+        if ($request->expectsJson()) {
+            return response()->json(['html' => $this->preview()->render()]);
+        }
+        if ($request->boolean('checkout')) {
+            return redirect()->route('checkout.index');
+        }
 
         return redirect()->route('cart.index')->with('status', 'Đã thêm sản phẩm vào giỏ hàng.');
     }

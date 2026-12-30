@@ -1,6 +1,5 @@
-{{-- Tạm dùng layout khách; đổi sang layout admin khi Dinh bàn giao (A01) --}}
 @php($actions = ['confirmed' => 'Xác nhận đơn', 'shipping' => 'Bắt đầu giao hàng', 'delivered' => 'Đã giao thành công'])
-<x-layouts.app title="Đơn hàng #{{ $order->code }}">
+<x-layouts.app :admin="true" title="Đơn hàng #{{ $order->code }}">
     <div class="site-container max-w-5xl py-10">
         <a href="{{ route('admin.orders.index') }}" class="font-bold text-brand hover:underline">← Danh sách đơn</a>
         <div class="mt-4 mb-2 flex flex-wrap items-center justify-between gap-3">
@@ -23,7 +22,7 @@
                             <input type="hidden" name="status" value="cancelled">
                             <label for="cancel_reason" class="block text-sm font-bold">Lý do hủy</label>
                             <input id="cancel_reason" name="cancel_reason" required maxlength="255" value="{{ old('cancel_reason') }}" class="h-11 w-full rounded-md border border-line px-4">
-                            <button type="submit" class="h-11 cursor-pointer rounded-full bg-red-700 px-6 font-bold text-white">Xác nhận hủy đơn</button>
+                            <button type="submit" class="btn danger">Xác nhận hủy đơn</button>
                         </form>
                     </details>
                 @else
@@ -31,7 +30,7 @@
                         @csrf
                         @method('PATCH')
                         <input type="hidden" name="status" value="{{ $next }}">
-                        <button type="submit" class="h-12 cursor-pointer rounded-full bg-black px-8 font-bold text-white hover:bg-zinc-800">{{ $actions[$next] }}</button>
+                        <button type="submit" class="btn">{{ $actions[$next] }}</button>
                     </form>
                 @endif
             @endforeach

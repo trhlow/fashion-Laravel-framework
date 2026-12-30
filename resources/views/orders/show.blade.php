@@ -17,7 +17,7 @@
                     @method('PATCH')
                     <label for="cancel_reason" class="block text-sm font-bold">Lý do hủy (tùy chọn)</label>
                     <input id="cancel_reason" name="cancel_reason" maxlength="255" value="{{ old('cancel_reason') }}" class="h-11 w-full rounded-md border border-line px-4">
-                    <button type="submit" class="h-11 cursor-pointer rounded-full bg-red-700 px-6 font-bold text-white">Xác nhận hủy đơn</button>
+                    <button type="submit" class="btn danger">Xác nhận hủy đơn</button>
                 </form>
             </details>
         @endif

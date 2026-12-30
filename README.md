@@ -30,14 +30,25 @@ cd fashion-Laravel-framework
 composer install
 copy .env.example .env
 php artisan key:generate
+php artisan storage:link
 php artisan migrate
 php artisan db:seed
 npm install
 npm run build
-php artisan serve
 ```
 
-3. Mở http://127.0.0.1:8000
+3. Sửa `APP_URL` trong `.env` cho đúng địa chỉ mở trang. Sai địa chỉ này thì ảnh sản phẩm không hiện.
+
+| Cách chạy | `APP_URL` |
+| --- | --- |
+| `php artisan serve` | `http://127.0.0.1:8000` |
+| Apache của XAMPP, dự án nằm trong `htdocs/VORA` | `http://localhost/VORA/public` |
+
+Nếu Apache dùng cổng khác 80 thì thêm cổng vào, ví dụ `http://localhost:8080/VORA/public`.
+
+4. Mở đúng địa chỉ vừa đặt. Dùng `php artisan serve` thì phải chạy lệnh đó trước; dùng Apache thì chỉ cần bật **Apache** và **MySQL**.
+
+Không chạy `php artisan config:cache` trên máy phát triển: cấu hình đã lưu có thể khiến `php artisan test` chạy vào `VORA_DB` và xóa dữ liệu.
 
 Nếu MySQL có mật khẩu root, sửa `DB_PASSWORD` trong `.env`.
 
@@ -49,6 +60,13 @@ composer install
 php artisan migrate
 npm install
 npm run build
+```
+
+Chưa có sản phẩm mẫu hoặc ảnh sản phẩm không hiện thì chạy thêm (chạy lại nhiều lần không bị trùng):
+
+```bash
+php artisan storage:link
+php artisan db:seed --class=CatalogSeeder
 ```
 
 ## Quy ước làm việc
