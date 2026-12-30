@@ -9,6 +9,8 @@
             Ghi nhớ đăng nhập
         </label>
 
+        <p class="text-sm"><a href="{{ route('password.request') }}" class="font-bold text-brand hover:underline">Quên mật khẩu?</a></p>
+
         <x-submit-button>Đăng nhập</x-submit-button>
     </form>
 

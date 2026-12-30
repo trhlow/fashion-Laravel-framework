@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
@@ -16,6 +17,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/dang-nhap', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
     Route::get('/dang-ky', [RegisterController::class, 'create'])->name('register');
     Route::post('/dang-ky', [RegisterController::class, 'store'])->name('register.store');
+
+    Route::get('/quen-mat-khau', [PasswordResetController::class, 'create'])->name('password.request');
+    Route::post('/quen-mat-khau', [PasswordResetController::class, 'store'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/dat-lai-mat-khau/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/dat-lai-mat-khau', [PasswordResetController::class, 'update'])->name('password.update');
 });
 
 Route::post('/dang-xuat', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
