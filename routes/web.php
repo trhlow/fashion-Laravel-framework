@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home');
@@ -40,6 +41,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/don-hang', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/don-hang/{code}', [OrderController::class, 'show'])->name('orders.show');
     Route::patch('/don-hang/{code}/huy', [OrderController::class, 'cancel'])->name('orders.cancel');
+
+    // Tài khoản – Long
+    Route::get('/tai-khoan', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/tai-khoan', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/tai-khoan/mat-khau', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
 
 // Quản trị – mọi route admin đặt trong nhóm này

@@ -38,6 +38,7 @@
                     </summary>
                     <div class="absolute right-0 top-full z-20 mt-2 w-48 rounded-md border border-line bg-white py-2 shadow-lg">
                         <p class="truncate border-b border-line px-4 pb-2 font-normal text-muted">{{ auth()->user()->name }}</p>
+                        <a href="{{ route('profile.edit') }}" class="block px-4 py-3 hover:bg-surface">Tài khoản của tôi</a>
                         <a href="{{ route('orders.index') }}" class="block px-4 py-3 hover:bg-surface">Đơn hàng của tôi</a>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
