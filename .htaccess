@@ -1,0 +1,5 @@
+# Khi chạy qua XAMPP (http://localhost/VORA), chỉ cho truy cập thư mục public.
+# Chặn .env, .git, storage, vendor... bị mở trực tiếp từ trình duyệt.
+RewriteEngine On
+RewriteRule ^$ %{REQUEST_URI}public/ [R=302,L]
+RewriteRule ^(?!public(/|$)) - [F,L]

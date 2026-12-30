@@ -84,7 +84,7 @@ class AuthTest extends TestCase
         $this->post('/dang-nhap', ['email' => 'admin@example.com', 'password' => 'matkhau123'])
             ->assertRedirect(route('admin.dashboard'));
 
-        $this->get('/admin')->assertOk()->assertSee('Trang quản trị');
+        $this->get('/admin')->assertOk()->assertSee('Tổng quan');
     }
 
     // TC03

@@ -1,5 +1,4 @@
-{{-- Tạm dùng layout khách; đổi sang layout admin khi Dinh bàn giao --}}
-<x-layouts.app title="Quản lý người dùng">
+<x-layouts.app :admin="true" title="Quản lý người dùng">
     <div class="site-container py-10">
         <a href="{{ route('admin.dashboard') }}" class="font-bold text-brand hover:underline">← Quản trị</a>
         <h1 class="mt-4 mb-6 font-heading text-3xl font-bold">Quản lý người dùng</h1>
@@ -7,7 +6,7 @@
         <form method="GET" action="{{ route('admin.users.index') }}" role="search" class="mb-6 flex gap-2">
             <input type="search" name="q" value="{{ $search }}" placeholder="Tên, email hoặc số điện thoại" aria-label="Tìm người dùng"
                 class="h-11 w-full max-w-sm rounded-md border border-line px-3">
-            <button type="submit" class="h-11 cursor-pointer rounded-md border border-ink px-4 text-sm font-bold">Tìm</button>
+            <button type="submit" class="btn small">Tìm</button>
         </form>
 
         <div class="overflow-x-auto">
@@ -37,7 +36,7 @@
                                         @csrf
                                         @method('PATCH')
                                         <input type="hidden" name="is_active" value="{{ $user->is_active ? 0 : 1 }}">
-                                        <button type="submit" class="cursor-pointer rounded-md border border-ink px-3 py-2 font-bold whitespace-nowrap hover:bg-surface">
+                                        <button type="submit" class="btn small whitespace-nowrap">
                                             {{ $user->is_active ? 'Khóa' : 'Mở khóa' }}<span class="sr-only"> {{ $user->email }}</span>
                                         </button>
                                     </form>

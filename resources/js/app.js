@@ -36,3 +36,5 @@ document.addEventListener('click', (event) => closeDropdowns(event.target.closes
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeDropdowns();
 });
+
+import './shop';

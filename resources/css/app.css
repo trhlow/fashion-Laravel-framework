@@ -17,10 +17,13 @@
     --color-brand: #075ac8;
 }
 
-.site-container {
-    max-width: 96rem;
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 2vw, 2rem);
+/* Nằm trong layer components để trang nào cần hẹp hơn chỉ việc thêm max-w-*. */
+@layer components {
+    .site-container {
+        max-width: 96rem;
+        margin-inline: auto;
+        padding-inline: clamp(1rem, 2vw, 2rem);
+    }
 }
 
 html:has([data-auth-dialog][open]) {
@@ -35,4 +38,122 @@ html:has([data-auth-dialog][open]) {
 [data-auth-dialog][open]:not(:modal) {
     z-index: 30;
     box-shadow: 0 0 0 100vmax rgb(0 0 0 / 62%);
+}
+
+@layer components {
+    /* Nút chung của dự án, cùng kiểu với .hero-cta: nền trong suốt, viền mảnh, chữ in hoa. */
+    .btn {
+        @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-sm border border-current bg-transparent px-6 py-2 text-center text-sm font-bold tracking-wide text-ink uppercase transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent;
+    }
+    .btn.secondary {
+        @apply border-ink/30 hover:border-ink;
+    }
+    .btn.danger {
+        @apply text-red-700 hover:bg-red-700/10;
+    }
+    .btn.small {
+        @apply min-h-11 px-4;
+    }
+    .field {
+        @apply mt-2 block h-11 w-full rounded-md border border-line bg-white px-3 text-sm font-normal focus:border-brand focus:outline-brand;
+    }
+    .tag {
+        @apply absolute top-2 left-2 rounded bg-ink px-2 py-1 text-xs font-bold text-white;
+    }
+    .hero-photo {
+        @apply aspect-4/5 w-full object-cover lg:aspect-auto lg:h-[clamp(27rem,38vw,46rem)] lg:object-[85%_50%];
+    }
+    .hero-cta {
+        @apply inline-flex min-h-12 shrink-0 items-center justify-center gap-4 rounded-sm border border-current bg-transparent px-6 text-sm font-bold tracking-wide uppercase max-lg:text-white max-lg:drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand lg:min-h-14 lg:gap-6 lg:px-11;
+    }
+    /* Các slide chồng lên nhau trong cùng một ô lưới, chỉ slide không có inert mới hiện. */
+    .hero-slide {
+        @apply relative col-start-1 row-start-1 transition-opacity duration-500 motion-reduce:transition-none;
+    }
+    .hero-slide[inert] {
+        @apply opacity-0;
+    }
+    /* Tiêu đề nghệ thuật của hero. --u là cỡ chữ gốc, các dòng tính theo nó để giữ tỉ lệ ở mọi màn hình. */
+    .art-title {
+        --u: clamp(2.75rem, 11.5vw, 6rem);
+        line-height: 1;
+    }
+    .art-title > span { display: block; width: fit-content; white-space: nowrap; }
+    .art-serif { font: 600 var(--u) / 1.15 'Playfair Display', serif; letter-spacing: -.02em; }
+    .art-italic { font: italic 500 var(--u) / 1.2 'Playfair Display', serif; letter-spacing: -.02em; }
+    .art-script { font: 400 calc(var(--u) * 1.05) / 1.05 'Great Vibes', cursive; margin: .04em 0 0 .55em; }
+    .art-poster { font: 400 calc(var(--u) * 1.5) / 1.1 'Anton', sans-serif; color: #1f3157; text-transform: uppercase; letter-spacing: .01em; }
+    .art-poster + .art-script { font-size: calc(var(--u) * .85); margin: .08em 0 0 .3em; }
+    .art-stitch { padding-bottom: .02em; border-bottom: 2px dashed currentColor; }
+    .art-ruled { font: 600 calc(var(--u) * .42) / 1.4 'Playfair Display', serif; letter-spacing: .32em; text-transform: uppercase; margin-top: .45em; }
+    .art-title > .art-ruled { display: flex; align-items: center; gap: .6em; }
+    .art-ruled::before, .art-ruled::after { content: ''; width: 1.6em; border-top: 1px solid; }
+    @media (min-width: 64rem) {
+        .art-title { --u: clamp(3.75rem, 6.2vw, 7.5rem); }
+    }
+    .panel {
+        @apply rounded-xl border border-line bg-white p-5 sm:p-7;
+    }
+}
+html:has([data-panel][open]) { overflow: hidden; }
+[data-panel].drawer { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; max-width: 28rem; border-radius: 0; }
+[data-buy] input[type=number]::-webkit-inner-spin-button { appearance: none; }
+
+.category-gallery {
+    background: linear-gradient(to bottom, transparent 23%, #182737 23% 78%, transparent 78%);
+}
+
+.category-cards {
+    --gap: clamp(1rem, 2.4vw, 2.25rem);
+    --edge: clamp(1.25rem, 4vw, 3rem);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    padding-inline: var(--edge);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+}
+
+.category-card {
+    flex: 0 0 min(80%, 22rem);
+    aspect-ratio: 2 / 3;
+    scroll-snap-align: start;
+}
+
+.category-card:nth-child(even) { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+.category-card h2 { font: 600 clamp(1.5rem, 5.8vw, 2rem) / 1.2 'Playfair Display', serif; }
+
+@media (min-width: 48rem) {
+    .category-card { flex-basis: calc((100% - 2 * var(--gap)) / 3); }
+    .category-card h2 { font-size: clamp(1.25rem, 2.65vw, 2.25rem); }
+}
+
+.lookbook-track {
+    display: flex;
+    width: max-content;
+    animation: looks-right 56s linear -52s infinite;
+}
+
+.lookbook-track a { width: 78vw; }
+
+@media (min-width: 48rem) {
+    .lookbook-track a { width: 41.6667vw; }
+    .lookbook-track > div:has(> :nth-child(2):last-child) a { width: 54vw; }
+}
+
+@keyframes looks-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+/* Với bàn phím hoặc khi giảm chuyển động, cho phép duyệt từng ảnh gốc. */
+.lookbook:has(a:focus-visible) { overflow-x: auto; }
+.lookbook-track:has(a:focus-visible) { animation: none; }
+.lookbook-track:has(a:focus-visible) [aria-hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .lookbook { overflow-x: auto; }
+    .lookbook-track { animation: none; }
+    .lookbook-track [aria-hidden] { display: none; }
 }

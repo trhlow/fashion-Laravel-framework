@@ -1,5 +1,4 @@
-{{-- Tạm dùng layout khách; đổi sang layout admin khi Dinh bàn giao (A01) --}}
-<x-layouts.app title="Quản lý đơn hàng">
+<x-layouts.app :admin="true" title="Quản lý đơn hàng">
     <div class="site-container py-10">
         <a href="{{ route('admin.dashboard') }}" class="font-bold text-brand hover:underline">← Quản trị</a>
         <h1 class="mt-4 mb-6 font-heading text-3xl font-bold">Xử lý đơn hàng</h1>
@@ -11,7 +10,7 @@
                     <option value="{{ $value }}" @selected($value === $status)>{{ $label }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="h-11 cursor-pointer rounded-md border border-ink px-4 text-sm font-bold">Lọc</button>
+            <button type="submit" class="btn small">Lọc</button>
         </form>
 
         <div class="overflow-x-auto">

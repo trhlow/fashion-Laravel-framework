@@ -1,17 +1,28 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'home');
+Route::get('/', [CatalogController::class, 'home'])->name('home');
+Route::get('/san-pham', [CatalogController::class, 'index'])->name('products.index');
+Route::get('/san-pham/{product:slug}', [CatalogController::class, 'show'])->name('products.show');
+Route::get('/goi-y', [CatalogController::class, 'suggest'])->name('products.suggest');
+Route::get('/bo-suu-tap/compare', [CatalogController::class, 'compare'])->name('compare');
+Route::post('/bo-suu-tap/compare/{product}', [CatalogController::class, 'toggleCompare'])->name('compare.toggle');
+Route::post('/danh-gia/{product}', [ReviewController::class, 'store'])->middleware('auth')->name('reviews.store');
+Route::get('/gio-hang/nhanh', [CartController::class, 'preview'])->name('cart.preview');
 
 // Xác thực – Long
 Route::middleware('guest')->group(function () {
@@ -51,8 +62,10 @@ Route::middleware('auth')->group(function () {
 
 // Quản trị – mọi route admin đặt trong nhóm này
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    // shortcut: view tạm, dữ liệu Dashboard làm ở bước 6.3
-    Route::view('/', 'admin.dashboard')->name('dashboard');
+    Route::get('/', DashboardController::class)->name('dashboard');
+    Route::resource('san-pham', ProductController::class)->parameters(['san-pham' => 'product'])->names('products')->except('show');
+    Route::get('/danh-gia', [ReviewController::class, 'index'])->name('reviews.index');
+    Route::patch('/danh-gia/{review}', [ReviewController::class, 'update'])->name('reviews.update');
 
     // Đơn hàng – Bảo
     Route::get('/don-hang', [AdminOrderController::class, 'index'])->name('orders.index');
