@@ -1,11 +1,11 @@
-@props(['name', 'label', 'type' => 'text'])
+@props(['name', 'label', 'type' => 'text', 'value' => null])
 @php($error = $errors->first($name))
 
 <div>
     <label for="{{ $name }}" class="sr-only">{{ $label }}</label>
     <div class="relative">
         <input id="{{ $name }}" type="{{ $type }}" name="{{ $name }}" placeholder="{{ $label }}"
-            @if ($type !== 'password') value="{{ old($name) }}" @endif
+            @if ($type !== 'password') value="{{ old($name, $value) }}" @endif
             @if ($error) aria-invalid="true" aria-describedby="{{ $name }}-error" @endif
             {{ $attributes->class([
                 'h-13 w-full rounded-full border px-5 text-base placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/10 focus:outline-none sm:h-14 sm:px-6',
