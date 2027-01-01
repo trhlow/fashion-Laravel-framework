@@ -107,9 +107,48 @@ class CheckoutTest extends TestCase
     {
         $this->openCheckout(User::factory()->create(), $this->createVariant());
 
-        $this->post('/thanh-toan', $this->form(['receiver_name' => '', 'phone' => '123', 'ward' => '', 'payment_method' => 'online']))
+        $this->post('/thanh-toan', $this->form(['receiver_name' => '', 'phone' => '123', 'ward' => '', 'payment_method' => 'the-tin-dung']))
             ->assertSessionHasErrors(['receiver_name', 'phone', 'ward', 'payment_method']);
 
         $this->assertSame(0, Order::count());
+    }
+
+    public function test_order_is_stopped_when_total_differs_from_what_customer_saw(): void
+    {
+        $variant = $this->createVariant(['price' => 100000]);
+        $other = $this->createVariant(['price' => 900000]);
+        $this->openCheckout(User::factory()->create(), $variant);
+        $this->get('/thanh-toan')->assertSee('name="expected_total" value="125000"', false);
+
+        // Admin đổi giá trong lúc khách đang điền form.
+        $variant->update(['price' => 300000]);
+        $this->from('/thanh-toan')->post('/thanh-toan', $this->form(['expected_total' => 125000]))
+            ->assertRedirect('/thanh-toan')->assertSessionHasErrors('order');
+
+        // Khách thêm hàng ở tab khác.
+        $this->post('/gio-hang', ['variant_id' => $other->id, 'quantity' => 1]);
+        $this->post('/thanh-toan', $this->form(['expected_total' => 325000]))->assertSessionHasErrors('order');
+        $this->assertSame(0, Order::count());
+
+        $this->post('/thanh-toan', $this->form(['expected_total' => 1225000]))->assertSessionHasNoErrors();
+        $this->assertSame(1225000, Order::sole()->total);
+    }
+
+    public function test_order_too_large_for_the_database_is_rejected(): void
+    {
+        $this->openCheckout(User::factory()->create(), $this->createVariant(['price' => 5000000, 'stock' => 2000]), 1000);
+
+        $this->post('/thanh-toan', $this->form())->assertSessionHasErrors('order');
+
+        $this->assertSame(0, Order::count());
+    }
+
+    public function test_sold_out_message(): void
+    {
+        $variant = $this->createVariant(['stock' => 1]);
+        $this->openCheckout(User::factory()->create(), $variant);
+        $variant->update(['stock' => 0]);
+
+        $this->post('/thanh-toan', $this->form())->assertSessionHasErrors(['order' => 'Áo thun Basic (Đen / M) đã hết hàng.']);
     }
 }

@@ -76,13 +76,8 @@
                         @endforeach
                     </ul>
 
-                    <fieldset disabled class="my-6">
-                        <legend class="mb-3 text-sm font-bold">Mã giảm giá <span class="ml-2 font-normal text-muted">Sắp ra mắt</span></legend>
-                        <div class="flex gap-3">
-                            <input aria-label="Mã giảm giá" placeholder="Nhập mã ưu đãi" class="h-12 min-w-0 flex-1 rounded-md border border-line px-4 text-sm">
-                            <button type="button" class="btn secondary sm:px-12">Áp dụng</button>
-                        </div>
-                    </fieldset>
+                    <form id="coupon-form" method="POST" action="{{ route('coupon.apply') }}">@csrf</form>
+                    <x-coupon-box :$coupon :notice="$couponNotice" class="my-6" />
                     <a href="{{ route('products.index') }}" class="btn secondary">
                         <img src="{{ asset('images/icons/arrow.svg') }}" alt="" class="size-5 rotate-180">
                         Tiếp tục mua sắm
@@ -99,10 +94,10 @@
                             <dt>Vận chuyển</dt><dd class="text-right text-muted">Tính khi đặt hàng</dd>
                         </div>
                         <div class="flex justify-between gap-3">
-                            <dt>Giảm giá</dt><dd class="font-bold"><x-money :value="0" /></dd>
+                            <dt>Giảm giá</dt><dd class="font-bold"><x-money :value="$discount" /></dd>
                         </div>
                         <div class="flex flex-wrap justify-between gap-2 border-t border-line pt-5 text-lg font-bold">
-                            <dt>Tổng cộng</dt><dd><x-money :value="$subtotal" /></dd>
+                            <dt>Tổng cộng</dt><dd><x-money :value="$subtotal - $discount" /></dd>
                         </div>
                     </dl>
                     @if ($items->contains(fn ($item) => $item['quantity'] > $item['stock']))

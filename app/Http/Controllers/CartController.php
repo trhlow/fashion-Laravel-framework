@@ -15,6 +15,7 @@ class CartController extends Controller
     {
         $removed = $this->cart->removeUnavailable();
         $items = $this->cart->items();
+        $subtotal = $items->sum('line_total');
         $available = fn ($query) => $query->where('is_active', true)->where('stock', '>', 0);
         $suggestions = Product::active()
             ->whereDoesntHave('variants', fn ($query) => $query->whereIn('id', $items->pluck('variant_id')))
@@ -23,10 +24,10 @@ class CartController extends Controller
 
         return view('cart.index', [
             'items' => $items,
-            'subtotal' => $items->sum('line_total'),
+            'subtotal' => $subtotal,
             'removed' => $removed,
             'suggestions' => $suggestions,
-        ]);
+        ] + $this->cart->discount($subtotal));
     }
 
     public function preview()

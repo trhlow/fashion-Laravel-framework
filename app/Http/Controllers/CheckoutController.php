@@ -31,17 +31,17 @@ class CheckoutController extends Controller
         $items = $this->cart->items();
         $subtotal = $items->sum('line_total');
         $shippingFee = config('shop.shipping_fee');
+        $discount = $this->cart->discount($subtotal);
 
         return view('checkout.index', [
             'items' => $items,
             'subtotal' => $subtotal,
-            'discount' => 0,
             'shippingFee' => $shippingFee,
-            'total' => $subtotal + $shippingFee,
+            'total' => $subtotal - $discount['discount'] + $shippingFee,
             'checkoutToken' => session(self::TOKEN_KEY),
             'address' => $request->user()->addresses()->orderByDesc('is_default')->first(),
             'removed' => $removed,
-        ]);
+        ] + $discount);
     }
 
     public function store(CheckoutRequest $request)
@@ -58,7 +58,7 @@ class CheckoutController extends Controller
                     ->withErrors(['order' => 'Phiên thanh toán đã hết hạn. Vui lòng kiểm tra giỏ hàng và thử lại.']);
             }
 
-            $order = $this->orders->place($request->user(), $this->cart->lines(), $data);
+            $order = $this->orders->place($request->user(), $this->cart->lines(), $data, $this->cart->couponCode());
         }
 
         // Gửi lại form cũ thì không được xóa giỏ hàng mới của khách.
@@ -67,7 +67,7 @@ class CheckoutController extends Controller
             session()->forget(self::TOKEN_KEY);
         }
 
-        return redirect()->route('checkout.success', $order->code);
+        return redirect()->route($order->awaitsOnlinePayment() ? 'payment.show' : 'checkout.success', $order->code);
     }
 
     public function success(Request $request, string $code)

@@ -16,10 +16,11 @@ class CheckoutRequest extends FormRequest
             'address_line' => ['required', 'string', 'max:255'],
             'ward' => ['required', 'string', 'max:100'],
             'province' => ['required', 'string', 'max:100'],
-            // Thêm Order::METHOD_ONLINE khi làm thanh toán mô phỏng (bước 6.2).
-            'payment_method' => ['required', Rule::in([Order::METHOD_COD])],
+            'payment_method' => ['required', Rule::in([Order::METHOD_COD, Order::METHOD_ONLINE])],
             'note' => ['nullable', 'string', 'max:500'],
             'checkout_token' => ['required', 'string', 'max:64'],
+            // Tổng tiền khách đang thấy, chỉ để so sánh; tiền của đơn luôn tính lại từ CSDL.
+            'expected_total' => ['nullable', 'integer'],
         ];
     }
 
@@ -34,6 +35,7 @@ class CheckoutRequest extends FormRequest
             'province.required' => 'Vui lòng nhập tỉnh, thành phố.',
             'payment_method.*' => 'Phương thức thanh toán không hợp lệ.',
             'checkout_token.*' => 'Phiên thanh toán không hợp lệ. Vui lòng tải lại trang.',
+            'expected_total.*' => 'Tổng tiền không hợp lệ. Vui lòng tải lại trang.',
             'max' => 'Nội dung không được dài quá :max ký tự.',
         ];
     }

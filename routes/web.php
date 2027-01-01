@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CouponController as AdminCouponController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController;
@@ -10,7 +11,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CouponController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
@@ -42,13 +45,18 @@ Route::post('/dang-xuat', [LoginController::class, 'destroy'])->middleware('auth
 // Giỏ hàng, thanh toán, đơn hàng – Bảo
 Route::get('/gio-hang', [CartController::class, 'index'])->name('cart.index');
 Route::post('/gio-hang', [CartController::class, 'store'])->name('cart.add');
-Route::patch('/gio-hang/{variant}', [CartController::class, 'update'])->whereNumber('variant')->name('cart.update');
-Route::delete('/gio-hang/{variant}', [CartController::class, 'destroy'])->whereNumber('variant')->name('cart.remove');
+// Tối đa 18 chữ số để id vừa kiểu int; dài hơn thì trả về 404.
+Route::patch('/gio-hang/{variant}', [CartController::class, 'update'])->where('variant', '[0-9]{1,18}')->name('cart.update');
+Route::delete('/gio-hang/{variant}', [CartController::class, 'destroy'])->where('variant', '[0-9]{1,18}')->name('cart.remove');
+Route::post('/ma-giam-gia', [CouponController::class, 'store'])->name('coupon.apply');
+Route::delete('/ma-giam-gia', [CouponController::class, 'destroy'])->name('coupon.remove');
 
 Route::middleware('auth')->group(function () {
     Route::get('/thanh-toan', [CheckoutController::class, 'index'])->name('checkout.index');
     Route::post('/thanh-toan', [CheckoutController::class, 'store'])->name('checkout.store');
     Route::get('/thanh-toan/thanh-cong/{code}', [CheckoutController::class, 'success'])->name('checkout.success');
+    Route::get('/thanh-toan/mo-phong/{code}', [PaymentController::class, 'show'])->name('payment.show');
+    Route::post('/thanh-toan/mo-phong/{code}', [PaymentController::class, 'store'])->name('payment.store');
 
     Route::get('/don-hang', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/don-hang/{code}', [OrderController::class, 'show'])->name('orders.show');
@@ -71,6 +79,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/don-hang', [AdminOrderController::class, 'index'])->name('orders.index');
     Route::get('/don-hang/{order:code}', [AdminOrderController::class, 'show'])->name('orders.show');
     Route::patch('/don-hang/{order:code}/trang-thai', [AdminOrderController::class, 'update'])->name('orders.update');
+
+    // Mã giảm giá – Bảo
+    Route::resource('ma-giam-gia', AdminCouponController::class)->parameters(['ma-giam-gia' => 'coupon'])->names('coupons')->except('show');
 
     // Người dùng – Long
     Route::get('/nguoi-dung', [AdminUserController::class, 'index'])->name('users.index');
