@@ -9,6 +9,10 @@
         <x-error-list />
         <x-order-details :$order />
 
+        @if ($order->awaitsOnlinePayment())
+            <a href="{{ route('payment.show', $order->code) }}" class="btn mt-8">Thanh toán trực tuyến (mô phỏng)</a>
+        @endif
+
         @if ($order->canBeCancelledByCustomer())
             <details class="mt-8 rounded-md border border-line p-5" @if ($errors->has('cancel_reason')) open @endif>
                 <summary class="cursor-pointer font-bold text-red-700">Hủy đơn hàng</summary>

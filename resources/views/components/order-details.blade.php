@@ -12,7 +12,7 @@
         </div>
     </div>
     <div class="space-y-4">
-        <x-order-summary :subtotal="$order->subtotal" :discount="$order->discount" :shipping-fee="$order->shipping_fee" :total="$order->total" />
+        <x-order-summary :subtotal="$order->subtotal" :discount="$order->discount" :shipping-fee="$order->shipping_fee" :total="$order->total" :coupon-code="$order->coupon_code" />
         <div class="space-y-1 text-sm text-muted">
             <p>{{ $order->methodLabel() }}</p>
             <p>{{ $order->paymentLabel() }}</p>

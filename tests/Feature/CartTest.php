@@ -62,6 +62,8 @@ class CartTest extends TestCase
         }
         $this->patch("/gio-hang/{$variant->id}", ['quantity' => 1])->assertNotFound();
 
+        $this->delete('/gio-hang/99999999999999999999')->assertNotFound();
+
         $this->assertNull(session('cart'));
     }
 

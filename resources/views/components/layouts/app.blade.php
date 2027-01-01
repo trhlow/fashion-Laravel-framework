@@ -20,7 +20,7 @@
             <aside class="bg-ink p-5 text-white">
                 <a class="block py-3 font-heading text-xl font-bold tracking-widest" href="{{ route('admin.dashboard') }}">VORA <span class="text-xs tracking-normal">Quản trị</span></a>
                 <nav class="mt-3 flex gap-1 overflow-auto whitespace-nowrap lg:grid lg:gap-2">
-                    @foreach (['dashboard'=>'Tổng quan','products.index'=>'Sản phẩm','orders.index'=>'Đơn hàng','users.index'=>'Khách hàng','reviews.index'=>'Đánh giá'] as $page=>$label)
+                    @foreach (['dashboard'=>'Tổng quan','products.index'=>'Sản phẩm','orders.index'=>'Đơn hàng','users.index'=>'Khách hàng','coupons.index'=>'Mã giảm giá','reviews.index'=>'Đánh giá'] as $page=>$label)
                         <a href="{{ route('admin.'.$page) }}" @class(['rounded-md px-4 py-3 text-sm hover:bg-white/10','bg-white/15 font-bold'=>request()->routeIs('admin.'.explode('.',$page)[0].'*') || request()->routeIs('admin.'.$page)])>{{ $label }}</a>
                     @endforeach
                     <a class="px-4 py-3 text-sm" href="{{ route('home') }}">Xem cửa hàng ↗</a>

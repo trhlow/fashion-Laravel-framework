@@ -19,11 +19,16 @@
             @enderror
         @endforeach
 
+        {{-- Chép các ô đang nhập sang form mã giảm giá để không mất địa chỉ khi trang tải lại --}}
+        <form id="coupon-form" method="POST" action="{{ route('coupon.apply') }}"
+            onsubmit="new FormData(document.getElementById('checkout-form')).forEach((value, name) => name === '_token' || this.append(Object.assign(document.createElement('input'), { type: 'hidden', name, value })))">@csrf</form>
+
         {{-- Khóa nút sau lần nhấn đầu; server vẫn chống đơn trùng bằng checkout_token --}}
-        <form method="POST" action="{{ route('checkout.store') }}" novalidate class="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12"
-            onsubmit="this.querySelector('[type=submit]').disabled = true">
+        <form id="checkout-form" method="POST" action="{{ route('checkout.store') }}" novalidate class="grid items-start gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12"
+            onsubmit="document.getElementById('place-order').disabled = true">
             @csrf
             <input type="hidden" name="checkout_token" value="{{ $checkoutToken }}">
+            <input type="hidden" name="expected_total" value="{{ $total }}">
 
             <div class="grid gap-5 sm:grid-cols-2">
                 <h2 class="col-span-full font-heading text-xl font-bold">Địa chỉ nhận hàng</h2>
@@ -42,9 +47,11 @@
                 </div>
 
                 <h2 class="col-span-full font-heading text-xl font-bold">Phương thức thanh toán</h2>
-                <label class="col-span-full flex items-center gap-3 rounded-lg border border-ink p-4">
-                    <input type="radio" name="payment_method" value="cod" checked class="size-4 accent-brand"> Khi nhận hàng (COD)
-                </label>
+                @foreach (['cod' => 'Khi nhận hàng (COD)', 'online' => 'Trực tuyến (mô phỏng)'] as $value => $label)
+                    <label class="flex items-center gap-3 rounded-lg border border-line p-4 has-checked:border-ink">
+                        <input type="radio" name="payment_method" value="{{ $value }}" @checked(old('payment_method', 'cod') === $value) class="size-4 accent-brand"> {{ $label }}
+                    </label>
+                @endforeach
                 @error('payment_method') <p role="alert" class="text-sm text-red-700">{{ $message }}</p> @enderror
             </div>
 
@@ -59,8 +66,9 @@
                         </li>
                     @endforeach
                 </ul>
+                <x-coupon-box :$coupon :notice="$couponNotice" class="mb-6" />
                 <x-order-summary :$subtotal :$discount :$shippingFee :$total />
-                <div class="mt-6"><button type="submit" class="btn w-full">Xác nhận đặt hàng →</button></div>
+                <div class="mt-6"><button id="place-order" type="submit" class="btn w-full">Xác nhận đặt hàng →</button></div>
             </section>
         </form>
     </div>

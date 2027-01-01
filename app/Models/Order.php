@@ -70,6 +70,8 @@ class Order extends Model
         'user_id',
         'code',
         'checkout_token',
+        'coupon_id',
+        'coupon_code',
         'receiver_name',
         'phone',
         'shipping_address',
@@ -114,6 +116,14 @@ class Order extends Model
     public function canBeCancelledByCustomer(): bool
     {
         return $this->status === self::STATUS_PENDING;
+    }
+
+    // Đơn trực tuyến chưa trả tiền: khách được thanh toán hoặc thử lại khi đơn còn chờ xác nhận.
+    public function awaitsOnlinePayment(): bool
+    {
+        return $this->payment_method === self::METHOD_ONLINE
+            && $this->status === self::STATUS_PENDING
+            && in_array($this->payment_status, [self::PAYMENT_UNPAID, self::PAYMENT_FAILED], true);
     }
 
     public function statusLabel(): string
